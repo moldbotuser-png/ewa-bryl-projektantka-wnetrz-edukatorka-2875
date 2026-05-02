@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ewa Bryl - Architektura Wnętrz & Dobrostan | Wrocław</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#0a2e36',
+                            accent: '#fb8500',
+                            surface: '#fefcf3',
+                            dark: '#05161a'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Outfit', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @layer base {
+            body { @apply font-sans bg-brand-surface text-gray-900 overflow-x-hidden; }
+            h1, h2, h3, h4 { @apply font-display; }
+        }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .nav-scrolled { @apply bg-white/95 backdrop-blur-md shadow-lg py-3; }
+        .nav-link { @apply text-sm font-medium uppercase tracking-widest hover:text-brand-accent transition-colors duration-300; }
+        .service-card { @apply bg-white p-10 rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 flex flex-col h-full; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .accordion-item.active .accordion-content { max-height: 500px; }
+        .accordion-icon { transition: transform 0.3s ease; }
+        .accordion-item.active .accordion-icon { transform: rotate(180deg); }
+        .glass-card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center text-white">
+            <a href="#" class="font-display text-2xl font-bold flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-brand-accent text-white rounded-full flex items-center justify-center font-display text-xl transition-transform group-hover:rotate-12">EB</div>
+                <span id="logo-text">Ewa Bryl</span>
+            </a>
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#o-nas" class="nav-link">O nas</a>
+                <a href="#uslugi" class="nav-link">Usługi</a>
+                <a href="#zespol" class="nav-link">Zespół</a>
+                <a href="#portfolio" class="nav-link">Portfolio</a>
+                <a href="#opinie" class="nav-link">Opinie</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+                <a href="#kontakt" class="nav-link">Kontakt</a>
+                <a href="#kontakt" class="bg-brand-accent text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-opacity-90 transition-all transform hover:scale-105 shadow-xl">Umów wizytę</a>
+            </div>
+            <button id="menu-btn" class="lg:hidden text-2xl focus:outline-none"><i class="fas fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-primary hidden flex-col justify-center items-center gap-8 text-center px-6 lg:hidden">
+            <button id="close-menu" class="absolute top-8 right-8 text-white text-3xl"><i class="fas fa-times"></i></button>
+            <a href="#o-nas" class="text-3xl font-display text-white hover:text-brand-accent">O nas</a>
+            <a href="#uslugi" class="text-3xl font-display text-white hover:text-brand-accent">Usługi</a>
+            <a href="#zespol" class="text-3xl font-display text-white hover:text-brand-accent">Zespół</a>
+            <a href="#portfolio" class="text-3xl font-display text-white hover:text-brand-accent">Portfolio</a>
+            <a href="#opinie" class="text-3xl font-display text-white hover:text-brand-accent">Opinie</a>
+            <a href="#faq" class="text-3xl font-display text-white hover:text-brand-accent">FAQ</a>
+            <a href="#kontakt" class="text-3xl font-display text-white hover:text-brand-accent">Kontakt</a>
+            <a href="#kontakt" class="bg-brand-accent text-white px-10 py-4 rounded-2xl text-xl font-bold mt-4">Umów wizytę</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&q=80" alt="Interior" class="w-full h-full object-cover brightness-[0.5]">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-primary/90 to-transparent"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-20 w-full">
+            <div class="max-w-3xl">
+                <span class="inline-block bg-brand-accent text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6">Projektowanie & Edukacja</span>
+                <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-extrabold text-white mb-8 leading-[1.05]">Projektowanie wnętrz dla Twojego <span class="text-brand-accent italic">dobrostanu</span>.</h1>
+                <p class="text-xl md:text-2xl text-white/90 mb-12 max-w-2xl leading-relaxed">Ewa Bryl – projektantka wnętrz i edukatorka, tworząca unikalne przestrzenie oparte na neuroestetyce i biofilii, wspierające Twoje zdrowie psychiczne i fizyczne.</p>
+                <div class="flex flex-col sm:flex-row gap-6">
+                    <a href="#portfolio" class="bg-brand-accent text-white px-10 py-5 rounded-2xl font-bold text-lg hover:bg-opacity-90 transition-all flex items-center justify-center gap-3 group shadow-2xl">Odkryj moje projekty <i class="fas fa-arrow-right transition-transform group-hover:translate-x-2 text-sm"></i></a>
+                    <a href="#kontakt" class="bg-white/10 backdrop-blur-md border border-white/30 text-white px-10 py-5 rounded-2xl font-bold text-lg hover:bg-white/20 transition-all text-center">Umów bezpłatną konsultację</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="bg-brand-primary py-12 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <p class="text-white font-display text-xl whitespace-nowrap font-medium opacity-80">Zaufaj ekspertce, która łączy naukę z designem:</p>
+            <div class="flex items-center gap-12 text-white/20 text-2xl font-bold tracking-widest uppercase overflow-x-auto w-full md:w-auto pb-4 md:pb-0 scrollbar-hide text-center justify-center">
+                <span class="hover:text-brand-accent transition-colors">BioDesign</span>
+                <span class="hover:text-brand-accent transition-colors">NeuroHome</span>
+                <span class="hover:text-brand-accent transition-colors">WellBuild</span>
+                <span class="hover:text-brand-accent transition-colors">EkoArch</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="uslugi" class="py-24 px-6 md:px-12 lg:px-24">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-3xl mb-16 reveal">
+                <h2 class="text-brand-primary text-4xl md:text-6xl font-extrabold mb-6">Jak mogę Ci pomóc?</h2>
+                <p class="text-lg md:text-xl text-gray-600 leading-relaxed">Oferuję kompleksowe podejście do projektowania, które wykracza poza estetykę. Skupiam się na tym, jak przestrzeń wpływa na Twoje samopoczucie.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-card reveal" style="transition-delay: 100ms">
+                    <div class="w-16 h-16 bg-brand-surface rounded-2xl flex items-center justify-center text-brand-primary mb-8 text-3xl"><i class="fas fa-brain"></i></div>
+                    <h3 class="font-display text-2xl font-bold mb-4 text-brand-primary">Neuroestetyka</h3>
+                    <p class="text-gray-600 leading-relaxed mb-8 flex-grow">Projektowanie w oparciu o badania wpływ kształtów, kolorów i tekstur na mózg człowieka, redukujące stres.</p>
+                    <a href="#kontakt" class="inline-flex items-center gap-2 font-bold text-brand-accent group">Dowiedz się więcej <i class="fas fa-arrow-right transition-transform group-hover:translate-x-2 text-sm"></i></a>
+                </div>
+                <div class="service-card reveal" style="transition-delay: 200ms">
+                    <div class="w-16 h-16 bg-brand-surface rounded-2xl flex items-center justify-center text-brand-primary mb-8 text-3xl"><i class="fas fa-leaf"></i></div>
+                    <h3 class="font-display text-2xl font-bold mb-4 text-brand-primary">Design Biofilny</h3>
+                    <p class="text-gray-600 leading-relaxed mb-8 flex-grow">Wprowadzanie natury do wnętrz – materiały, wzorce i światło, które łączą nas ze światem przyrody.</p>
+                    <a href="#kontakt" class="inline-flex items-center gap-2 font-bold text-brand-accent group">Dowiedz się więcej <i class="fas fa-arrow-right transition-transform group-hover:translate-x-2 text-sm"></i></a>
+                </div>
+                <div class="service-card reveal" style="transition-delay: 300ms">
+                    <div class="w-16 h-16 bg-brand-surface rounded-2xl flex items-center justify-center text-brand-primary mb-8 text-3xl"><i class="fas fa-home"></i></div>
+                    <h3 class="font-display text-2xl font-bold mb-4 text-brand-primary">Projekt Kompleksowy</h3>
+                    <p class="text-gray-600 leading-relaxed mb-8 flex-grow">Od koncepcji, przez rysunki techniczne, po nadzór autorski. Pełne wsparcie w procesie tworzenia.</p>
+                    <a href="#kontakt" class="inline-flex items-center gap-2 font-bold text-brand-accent group">Dowiedz się więcej <i class="fas fa-arrow-right transition-transform group-hover:translate-x-2 text-sm"></i></a>
+                </div>
+                <div class="service-card reveal" style="transition-delay: 100ms">
+                    <div class="w-16 h-16 bg-brand-surface rounded-2xl flex items-center justify-center text-brand-primary mb-8 text-3xl"><i class="fas fa-lightbulb"></i></div>
+                    <h3 class="font-display text-2xl font-bold mb-4 text-brand-primary">Konsultacje Celowane</h3>
+                    <p class="text-gray-600 leading-relaxed mb-8 flex-grow">Szybka pomoc w wyborze kolorystyki, oświetlenia lub układu. Idealne dla potrzebujących świeżego oka.</p>
+                    <a href="#kontakt" class="inline-flex items-center gap-2 font-bold text-brand-accent group">Dowiedz się więcej <i class="fas fa-arrow-right transition-transform group-hover:translate-x-2 text-sm"></i></a>
+                </div>
+                <div class="service-card reveal" style="transition-delay: 200ms">
+                    <div class="w-16 h-16 bg-brand-surface rounded-2xl flex items-center justify-center text-brand-primary mb-8 text-3xl"><i class="fas fa-palette"></i></div>
+                    <h3 class="font-display text-2xl font-bold mb-4 text-brand-primary">Metamorfozy Wnętrz</h3>
+                    <p class="text-gray-600 leading-relaxed mb-8 flex-grow">Szybkie odświeżenie przestrzeni bez remontu. Wykorzystujemy to, co masz i dodajemy kluczowe elementy.</p>
+                    <a href="#kontakt" class="inline-flex items-center gap-2 font-bold text-brand-accent group">Dowiedz się więcej <i class="fas fa-arrow-right transition-transform group-hover:translate-x-2 text-sm"></i></a>
+                </div>
+                <div class="service-card reveal" style="transition-delay: 300ms">
+                    <div class="w-16 h-16 bg-brand-surface rounded-2xl flex items-center justify-center text-brand-primary mb-8 text-3xl"><i class="fas fa-graduation-cap"></i></div>
+                    <h3 class="font-display text-2xl font-bold mb-4 text-brand-primary">Szkolenia & Edukacja</h3>
+                    <p class="text-gray-600 leading-relaxed mb-8 flex-grow">Warsztaty dla profesjonalistów i pasjonatów na temat zdrowych domów i architektury jutra.</p>
+                    <a href="#kontakt" class="inline-flex items-center gap-2 font-bold text-brand-accent group">Dowiedz się więcej <i class="fas fa-arrow-right transition-transform group-hover:translate-x-2 text-sm"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="o-nas" class="bg-white py-24 px-6 md:px-12 lg:px-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div class="relative reveal">
+                <div class="absolute -top-10 -left-10 w-40 h-40 bg-brand-surface rounded-full -z-10"></div>
+                <div class="absolute -bottom-10 -right-10 w-60 h-60 bg-brand-accent/10 rounded-full -z-10"></div>
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="Ewa Bryl" class="w-full h-auto rounded-[40px] shadow-2xl relative z-10">
+                <div class="absolute bottom-10 -left-6 bg-brand-accent p-6 rounded-2xl text-white shadow-xl z-20 hidden md:block">
+                    <p class="font-bold text-3xl">12+</p>
+                    <p class="text-xs uppercase tracking-widest font-medium">Lat doświadczenia</p>
+                </div>
+            </div>
+            <div class="reveal" style="transition-delay: 200ms">
+                <span class="text-brand-accent font-bold uppercase tracking-widest text-sm mb-4 block">Moja Historia</span>
+                <h2 class="text-brand-primary text-4xl md:text-5xl font-extrabold mb-8 leading-tight">Łączę pasję do designu z troską o ludzkie zdrowie.</h2>
+                <div class="space-y-6 text-lg text-gray-600 leading-relaxed">
+                    <p>Nazywam się Ewa Bryl i od ponad dekady pomagam ludziom tworzyć domy, w których czują się po prostu dobrze. Moja ścieżka zawodowa to połączenie architektury wnętrz, psychologii i nowoczesnej nauki.</p>
+                    <p>Wierzę, że ściany wokół nas nie są tylko tłem. One z nami rozmawiają, wpływają na nasz poziom stresu, jakość snu i relacje z bliskimi.</p>
+                </div>
+                <div class="mt-12 flex flex-wrap gap-8">
+                    <div><p class="text-4xl font-extrabold text-brand-primary">150+</p><p class="text-gray-500 uppercase text-xs tracking-widest font-bold mt-1">Realizacji</p></div>
+                    <div><p class="text-4xl font-extrabold text-brand-primary">15k</p><p class="text-gray-500 uppercase text-xs tracking-widest font-bold mt-1">Słuchaczy</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="zespol" class="bg-brand-surface py-24 px-6 md:px-12 lg:px-24">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-brand-primary text-4xl md:text-5xl font-extrabold mb-6">Poznaj nasz zespół</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Zgrany team ekspertów, dla których każdy detal ma znaczenie.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="group reveal" style="transition-delay: 100ms">
+                    <div class="aspect-[4/5] overflow-hidden rounded-3xl mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80" alt="Ewa Bryl" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-primary text-center">Ewa Bryl</h3>
+                    <p class="text-brand-accent text-sm font-medium uppercase tracking-wider text-center mt-1">Liderka Projektu</p>
+                </div>
+                <div class="group reveal" style="transition-delay: 200ms">
+                    <div class="aspect-[4/5] overflow-hidden rounded-3xl mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt="Architekt Budowlany" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-primary text-center">Marek Nowicki</h3>
+                    <p class="text-brand-accent text-sm font-medium uppercase tracking-wider text-center mt-1">Architekt Budowlany</p>
+                </div>
+                <div class="group reveal" style="transition-delay: 300ms">
+                    <div class="aspect-[4/5] overflow-hidden rounded-3xl mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&q=80" alt="Researcher" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-primary text-center">Anna Smolińska</h3>
+                    <p class="text-brand-accent text-sm font-medium uppercase tracking-wider text-center mt-1">Visual Researcher</p>
+                </div>
+                <div class="group reveal" style="transition-delay: 400ms">
+                    <div class="aspect-[4/5] overflow-hidden rounded-3xl mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&q=80" alt="Kierownik" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-primary text-center">Piotr Wójcik</h3>
+                    <p class="text-brand-accent text-sm font-medium uppercase tracking-wider text-center mt-1">Kierownik Realizacji</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 px-6 md:px-12 lg:px-24">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-3xl mb-16 reveal">
+                <h2 class="text-brand-primary text-4xl md:text-6xl font-extrabold mb-6">Wybrane Realizacje</h2>
+                <p class="text-lg text-gray-600">Zobacz, jak zasady neuroestetyki i biofilii ożywają w konkretnych wnętrzach stworzonych dla moich klientów.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-white text-center">
+                <div class="group relative h-[450px] overflow-hidden rounded-[40px] shadow-lg reveal">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80" alt="Salon" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-primary/95 via-transparent p-10 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-brand-accent font-bold uppercase text-xs tracking-widest mb-2">Wrocław, Krzyki</span>
+                        <h3 class="text-3xl font-bold">Dom Oddechu</h3>
+                        <a href="#kontakt" class="mt-6 w-12 h-12 bg-white text-brand-primary rounded-full inline-flex items-center justify-center hover:bg-brand-accent hover:text-white transition-colors mx-auto"><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="group relative h-[450px] overflow-hidden rounded-[40px] shadow-lg reveal" style="transition-delay: 100ms">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80" alt="Kuchnia" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-primary/95 via-transparent p-10 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-brand-accent font-bold uppercase text-xs tracking-widest mb-2">Wrocław, Oporów</span>
+                        <h3 class="text-3xl font-bold">Apartament Fokus</h3>
+                        <a href="#kontakt" class="mt-6 w-12 h-12 bg-white text-brand-primary rounded-full inline-flex items-center justify-center hover:bg-brand-accent hover:text-white transition-colors mx-auto"><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="group relative h-[450px] overflow-hidden rounded-[40px] shadow-lg reveal" style="transition-delay: 200ms">
+                    <img src="https://images.unsplash.com/photo-1616137422495-1e9e46e2aa77?w=800&q=80" alt="Sypialnia" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-primary/95 via-transparent p-10 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-brand-accent font-bold uppercase text-xs tracking-widest mb-2">Wrocław, Sępolno</span>
+                        <h3 class="text-3xl font-bold">Sypialnia Snu</h3>
+                        <a href="#kontakt" class="mt-6 w-12 h-12 bg-white text-brand-primary rounded-full inline-flex items-center justify-center hover:bg-brand-accent hover:text-white transition-colors mx-auto"><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 text-center reveal"><button class="px-12 py-5 border-2 border-brand-primary text-brand-primary font-bold rounded-2xl hover:bg-brand-primary hover:text-white transition-all text-lg shadow-xl">Zobacz więcej projektów</button></div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="opinie" class="bg-brand-primary py-24 px-6 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto relative z-10 text-center text-white">
+            <div class="mb-16 reveal">
+                <h2 class="text-4xl md:text-6xl font-extrabold mb-6">Co mówią klienci?</h2>
+                <div class="flex justify-center gap-1 text-brand-accent text-2xl mb-8"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card p-10 rounded-[32px] text-left reveal" style="transition-delay: 100ms">
+                    <p class="text-lg italic mb-10 leading-relaxed font-light opacity-90">"Ewa odmieniła nasze życie. Nigdy nie przypuszczaliśmy, że odpowiedni dobór barw i układ mebli może tak bardzo wpłynąć na nasz spokój."</p>
+                    <div class="flex items-center gap-4"><div class="w-12 h-12 bg-brand-accent rounded-full flex items-center justify-center font-bold">AK</div><div><p class="font-bold">Ania i Kuba</p><p class="text-white/40 text-sm">Wrocław, Krzyki</p></div></div>
+                </div>
+                <div class="glass-card p-10 rounded-[32px] text-left reveal" style="transition-delay: 200ms">
+                    <p class="text-lg italic mb-10 leading-relaxed font-light opacity-90">"Konsultacja profesjonalna i rzeczowa. Ewa wytłumaczyła nam naukowo, dlaczego dana przestrzeń nas drażni, a inna uspokaja."</p>
+                    <div class="flex items-center gap-4"><div class="w-12 h-12 bg-brand-accent rounded-full flex items-center justify-center font-bold">MK</div><div><p class="font-bold">Marek K.</p><p class="text-white/40 text-sm">Wrocław, Fabryczna</p></div></div>
+                </div>
+                <div class="glass-card p-10 rounded-[32px] text-left reveal" style="transition-delay: 300ms">
+                    <p class="text-lg italic mb-10 leading-relaxed font-light opacity-90">"Nasz nowy salon budzi zachwyt wszystkich gości, ale co ważniejsze – my sami odpoczywamy w nim błyskawicznie."</p>
+                    <div class="flex items-center gap-4"><div class="w-12 h-12 bg-brand-accent rounded-full flex items-center justify-center font-bold">ZS</div><div><p class="font-bold">Zofia S.</p><p class="text-white/40 text-sm">Wrocław, Śródmieście</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 px-6 md:px-12 lg:px-24 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-brand-primary text-4xl md:text-5xl font-extrabold mb-6">Pytania i odpowiedzi</h2>
+                <p class="text-lg text-gray-600">Masz wątpliwości? Przygotowałam odpowiedzi na najczęstsze pytania.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="accordion-item border-b border-gray-100 bg-brand-surface/30 rounded-2xl overflow-hidden reveal">
+                    <button class="accordion-btn w-full p-6 text-left flex justify-between items-center focus:outline-none">
+                        <span class="text-xl font-bold text-brand-primary font-display">Ile trwa przygotowanie projektu?</span>
+                        <i class="fas fa-chevron-down accordion-icon text-brand-accent"></i>
+                    </button>
+                    <div class="accordion-content px-6"><p class="pb-6 text-gray-600 leading-relaxed">Standardowo od 8 do 12 tygodni, zależnie od zakresu.</p></div>
+                </div>
+                <div class="accordion-item border-b border-gray-100 bg-brand-surface/30 rounded-2xl overflow-hidden reveal">
+                    <button class="accordion-btn w-full p-6 text-left flex justify-between items-center focus:outline-none">
+                        <span class="text-xl font-bold text-brand-primary font-display">Czy projektujesz również zdalnie?</span>
+                        <i class="fas fa-chevron-down accordion-icon text-brand-accent"></i>
+                    </button>
+                    <div class="accordion-content px-6"><p class="pb-6 text-gray-600 leading-relaxed">Tak, realizuję projekty online w całej Polsce.</p></div>
+                </div>
+                <div class="accordion-item border-b border-gray-100 bg-brand-surface/30 rounded-2xl overflow-hidden reveal">
+                    <button class="accordion-btn w-full p-6 text-left flex justify-between items-center focus:outline-none">
+                        <span class="text-xl font-bold text-brand-primary font-display">Czym jest neuroestetyka w praktyce?</span>
+                        <i class="fas fa-chevron-down accordion-icon text-brand-accent"></i>
+                    </button>
+                    <div class="accordion-content px-6"><p class="pb-6 text-gray-600 leading-relaxed">To planowanie oświetlenia i barw tak, by pozytywnie stymulować układ nerwowy.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 px-6">
+        <div class="max-w-7xl mx-auto bg-brand-primary rounded-[60px] p-12 md:p-24 text-center relative overflow-hidden shadow-2xl reveal">
+            <h2 class="text-white text-4xl md:text-7xl font-extrabold mb-8 leading-[1.1]">Gotowy na dom, który Cię uleczy?</h2>
+            <p class="text-xl text-white/70 mb-12 max-w-2xl mx-auto">Skorzystaj z bezpłatnej analizy neuroestetycznej przy zapisie do końca miesiąca.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#kontakt" class="bg-brand-accent text-white px-12 py-5 rounded-2xl font-bold text-xl hover:scale-105 transition-all shadow-xl">Umów się na wycenę</a>
+                <a href="tel:+48506026288" class="bg-white/10 border border-white/20 text-white px-12 py-5 rounded-2xl font-bold text-xl hover:bg-white/20 transition-all">Zadzwoń teraz</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontakt" class="py-24 px-6 md:px-12 lg:px-24">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <div class="reveal">
+                <h2 class="text-brand-primary text-4xl md:text-6xl font-extrabold mb-8 leading-tight">Porozmawiajmy o projekcie.</h2>
+                <div class="space-y-8">
+                    <div class="flex items-start gap-6 group">
+                        <div class="w-14 h-14 bg-brand-surface rounded-2xl flex items-center justify-center text-brand-primary text-2xl shrink-0 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-500"><i class="fas fa-map-marker-alt"></i></div>
+                        <div><h4 class="font-bold text-xl text-brand-primary mb-1">Adres</h4><p class="text-gray-500 text-lg">Braniewska 55, 54-109 Wrocław</p></div>
+                    </div>
+                    <div class="flex items-start gap-6 group">
+                        <div class="w-14 h-14 bg-brand-surface rounded-2xl flex items-center justify-center text-brand-primary text-2xl shrink-0 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-500"><i class="fas fa-phone"></i></div>
+                        <div><h4 class="font-bold text-xl text-brand-primary mb-1">Telefon</h4><a href="tel:+48506026288" class="text-gray-500 text-lg hover:text-brand-accent transition-colors">+48 506 026 288</a></div>
+                    </div>
+                    <div class="flex items-start gap-6 group">
+                        <div class="w-14 h-14 bg-brand-surface rounded-2xl flex items-center justify-center text-brand-primary text-2xl shrink-0 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-500"><i class="fas fa-envelope"></i></div>
+                        <div><h4 class="font-bold text-xl text-brand-primary mb-1">E-mail</h4><a href="mailto:ewa.e.bryl@gmail.com" class="text-gray-500 text-lg hover:text-brand-accent transition-colors">ewa.e.bryl@gmail.com</a></div>
+                    </div>
+                </div>
+                <div class="mt-12 w-full h-[300px] rounded-[32px] overflow-hidden shadow-xl reveal"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2503.743276634563!2d16.9453!3d51.1328!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470fe99999999999%3A0x9999999999999999!2sBraniewska%2055%2C%2054-109%20Wroc%C5%82aw!5e0!3m2!1spl!2spl!4v1680000000000!5m2!1spl!2spl" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe></div>
+            </div>
+            
+            <div class="bg-white p-10 md:p-14 rounded-[48px] shadow-2xl reveal" style="transition-delay: 200ms">
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="text" required class="w-full bg-brand-surface/50 border border-transparent rounded-2xl px-6 py-4 focus:outline-none focus:border-brand-accent transition-all" placeholder="Imię i Nazwisko">
+                        <input type="email" required class="w-full bg-brand-surface/50 border border-transparent rounded-2xl px-6 py-4 focus:outline-none focus:border-brand-accent transition-all" placeholder="Email">
+                    </div>
+                    <select class="w-full bg-brand-surface/50 border border-transparent rounded-2xl px-6 py-4 focus:outline-none focus:border-brand-accent transition-all appearance-none cursor-pointer">
+                        <option>Projekt mieszkania</option>
+                        <option>Konsultacja</option>
+                    </select>
+                    <textarea rows="6" required class="w-full bg-brand-surface/50 border border-transparent rounded-2xl px-6 py-4 focus:outline-none focus:border-brand-accent transition-all resize-none" placeholder="Twoja wiadomość..."></textarea>
+                    <button type="submit" class="w-full bg-brand-primary text-white py-6 rounded-2xl font-bold text-xl hover:bg-brand-accent transition-all shadow-xl">Wyślij wiadomość</button>
+                    <div id="form-feedback" class="hidden p-4 rounded-xl mt-4 text-center"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-primary text-white pt-24 pb-12 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20 text-center md:text-left">
+                <div class="reveal">
+                    <div class="font-display text-3xl font-bold mb-8 flex items-center gap-3 justify-center md:justify-start">
+                        <div class="w-10 h-10 bg-brand-accent text-white rounded-full flex items-center justify-center font-display text-xl">EB</div>Ewa Bryl
+                    </div>
+                    <p class="text-white/60 leading-relaxed max-w-xs mx-auto md:mx-0">Tworzę przestrzenie wspierające zdrowie i dobrostan człowieka.</p>
+                </div>
+                <div class="reveal" style="transition-delay: 100ms">
+                    <h4 class="font-display text-xl font-bold mb-8 italic">Nawigacja</h4>
+                    <ul class="space-y-4 text-white/50">
+                        <li><a href="#o-nas" class="hover:text-white transition-colors">O nas</a></li>
+                        <li><a href="#uslugi" class="hover:text-white transition-colors">Usługi</a></li>
+                        <li><a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="#kontakt" class="hover:text-white transition-colors">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="reveal" style="transition-delay: 200ms">
+                    <h4 class="font-display text-xl font-bold mb-8 italic">Social Media</h4>
+                    <div class="flex gap-6 justify-center md:justify-start">
+                        <a href="#" class="text-2xl hover:text-brand-accent transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-2xl hover:text-brand-accent transition-colors"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-2xl hover:text-brand-accent transition-colors"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="reveal" style="transition-delay: 300ms">
+                    <h4 class="font-display text-xl font-bold mb-8 italic">Kontakt</h4>
+                    <ul class="space-y-4 text-white/50">
+                        <li class="flex items-center gap-3 justify-center md:justify-start"><i class="fas fa-phone text-brand-accent"></i> +48 506 026 288</li>
+                        <li class="flex items-center gap-3 justify-center md:justify-start"><i class="fas fa-envelope text-brand-accent"></i> ewa.e.bryl@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-white/30 font-medium">
+                <p>&copy; 2026 Ewa Bryl Projektowanie Wnętrz. Wszystkie prawa zastrzeżone.</p>
+                <div class="flex gap-8"><a href="#" class="hover:text-white transition-colors">Prywatność</a><a href="#" class="hover:text-white transition-colors">Cookies</a></div>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="flex items-center gap-3 uppercase tracking-widest hover:text-white transition-colors">Góra <i class="fas fa-arrow-up text-brand-accent"></i></button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) reveals[i].classList.add("active");
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("load", reveal);
+
+        window.addEventListener('scroll', function() {
+            var nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('nav-scrolled');
+                nav.querySelector('div').classList.remove('text-white');
+                nav.querySelector('div').classList.add('text-brand-primary');
+            } else {
+                nav.classList.remove('nav-scrolled');
+                nav.querySelector('div').classList.add('text-white');
+                nav.querySelector('div').classList.remove('text-brand-primary');
+            }
+        });
+
+        document.getElementById('menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.remove('hidden');
+            document.getElementById('mobile-menu').classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        });
+        document.getElementById('close-menu').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.add('hidden');
+            document.getElementById('mobile-menu').classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        });
+
+        document.querySelectorAll('.accordion-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.accordion-item').forEach(other => other.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const feedback = document.getElementById('form-feedback');
+            feedback.classList.remove('hidden');
+            feedback.classList.add('bg-green-100', 'text-green-800');
+            feedback.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Dziękuję! Twoja wiadomość została wysłana.';
+            e.target.reset();
+            setTimeout(() => feedback.classList.add('hidden'), 5000);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const bodyRect = document.body.getBoundingClientRect().top;
+                    const elementRect = target.getBoundingClientRect().top;
+                    const offsetPosition = elementRect - bodyRect - offset;
+                    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
